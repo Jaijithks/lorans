@@ -62,7 +62,7 @@ export const createGalleryItem = async (payload) => {
       }
     }
   });
-  const { data } = await api.post('/gallery', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+  const { data } = await api.post('/gallery', formData);
   return data;
 };
 
@@ -79,7 +79,7 @@ export const createBulkGalleryItems = async (payload) => {
       }
     }
   });
-  const { data } = await api.post('/gallery/bulk', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+  const { data } = await api.post('/gallery/bulk', formData);
   return data;
 };
 
@@ -100,7 +100,7 @@ export const updateGalleryItem = async (id, payload) => {
 export const replaceGalleryMedia = async (id, payload) => {
   const formData = new FormData();
   formData.append('file', payload.file);
-  const { data } = await api.put(`/gallery/${id}/media`, formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+  const { data } = await api.put(`/gallery/${id}/media`, formData);
   return data;
 };
 
