@@ -4,7 +4,6 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'htt
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  headers: { 'Content-Type': 'application/json' },
 });
 
 const normalizeItem = (item = {}) => ({
@@ -62,7 +61,9 @@ export const createGalleryItem = async (payload) => {
       }
     }
   });
-  const { data } = await api.post('/gallery', formData);
+  const { data } = await api.post('/gallery', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
   return data;
 };
 
@@ -79,7 +80,9 @@ export const createBulkGalleryItems = async (payload) => {
       }
     }
   });
-  const { data } = await api.post('/gallery/bulk', formData);
+  const { data } = await api.post('/gallery/bulk', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
   return data;
 };
 
@@ -100,7 +103,9 @@ export const updateGalleryItem = async (id, payload) => {
 export const replaceGalleryMedia = async (id, payload) => {
   const formData = new FormData();
   formData.append('file', payload.file);
-  const { data } = await api.put(`/gallery/${id}/media`, formData);
+  const { data } = await api.put(`/gallery/${id}/media`, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
   return data;
 };
 
